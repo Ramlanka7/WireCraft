@@ -1,0 +1,28 @@
+import type { Collection, Environment, ExecuteRequestInput, ExecuteRequestResult, HistoryEntry, HistoryPage, KeyValueRow, SavedRequest } from '../../../shared/contracts/ipc.js';
+export declare const listCollections: () => Collection[];
+export declare const createCollection: (name: string, parentId?: string | null) => Collection;
+export declare const updateCollectionVariables: (collectionId: string, variables: KeyValueRow[]) => void;
+export declare const renameCollection: (id: string, name: string) => void;
+export declare const deleteCollection: (id: string) => void;
+type SaveInput = Omit<SavedRequest, 'id' | 'createdAt' | 'updatedAt'> & {
+    id?: string;
+};
+export declare const saveRequest: (input: SaveInput) => SavedRequest;
+export declare const listSavedRequests: () => SavedRequest[];
+export declare const deleteSavedRequest: (id: string) => void;
+export declare const duplicateSavedRequest: (id: string) => SavedRequest;
+export declare const moveSavedRequest: (id: string, collectionId: string | null) => void;
+export declare const searchRequests: (query: string) => SavedRequest[];
+export declare const listEnvironments: () => Environment[];
+export declare const getEnvironment: (id: string) => Environment | null;
+export declare const createEnvironment: (name: string) => Environment;
+export declare const updateEnvironment: (env: Environment) => void;
+export declare const deleteEnvironment: (id: string) => void;
+export declare const getGlobalVariables: () => KeyValueRow[];
+export declare const setGlobalVariables: (variables: KeyValueRow[]) => void;
+export declare const addHistoryEntry: (request: Omit<ExecuteRequestInput, "requestId">, response: ExecuteRequestResult) => HistoryEntry;
+export declare const listHistory: () => HistoryEntry[];
+export declare const listHistoryPage: (limit?: number, offset?: number) => HistoryPage;
+export declare const deleteHistoryEntry: (id: string) => void;
+export declare const clearHistory: () => void;
+export {};
